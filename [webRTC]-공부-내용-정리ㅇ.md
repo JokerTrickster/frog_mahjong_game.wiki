@@ -7,6 +7,12 @@ webRTC는 실시간 음성, 영상, 데이터를 교환할 수 있는 P2P 기술
 두 디바이스를 사이에 webRTC 커넥션을 만들기 위해, 인터넷 네트워크에서 그 둘을 연결 시키는 작업을 해줄 signaling server가 필요하다.  
 여기서 중요한 점은 시그널링 서버는 시그널링 데이터 내용을 몰라도 된다는 것이다. SDP이지만, 몰라도 큰 문제가 되진 않는다. 메세지의 내용들은 그저 시그널링 서버를 통해 상대편으로 가기만 하면 된다. 중요한 점은 ICE Subsystem이 신호 데이터를 다른 피어에게 보내도록 지시하면, 다른 피어는 이 정보를 수신하여 자체 ICE subsystem에 전달하는 방법을 알고 있다는 것이다.   
 
+즉, WebRTC에서 Peer는 음성, 영상 또는 데이터를 교환하는 통신 상대입니다. 예를 들어, 두 사용자가 비디오 통화를 할 때, 그 두 사용자가 바로 Peer입니다. Peer 간의 연결은 다음과 같은 과정을 거칩니다:  
+
+Signaling 과정: 두 Peer는 중앙 서버를 사용해 서로에게 연결을 제안하고 정보를 교환합니다. 이 과정은 WebSocket 같은 프로토콜을 이용합니다.  
+ICE(Interactive Connectivity Establishment) 과정: Peer 간에 가능한 경로(네트워크)를 찾고, NAT 방화벽을 넘어 연결을 설정합니다.  
+Direct Media Exchange: 연결이 성립되면 음성, 비디오 또는 데이터 스트림이 Peer 간에 직접 전달됩니다.  
+따라서 WebRTC에서 Peer는 통신하는 두 장치나 애플리케이션을 의미하며, P2P 연결은 두 Peer가 직접 데이터를 주고받는 구조를 말합니다.  
 
 ![](https://doublems.github.io/assets/postphoto/20210720/img_1.png)
 
